@@ -1,0 +1,84 @@
+.barra-lateral {
+    background: linear-gradient(180deg, #0f172a, #1f2a44);
+    color: #e5e7eb;
+    width: 260px;
+    min-height: 100vh;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+}
+
+.logo-area .marca {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    color: #e5e7eb;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.item-menu:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.item-menu.active {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.icone {
+    font-size: 1.05rem;
+}
+
+.cartao-status {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    line-height: 1.4;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.texto-menor {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+    .barra-lateral {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cartao-status {
+        margin-top: 0;
+    }
+}

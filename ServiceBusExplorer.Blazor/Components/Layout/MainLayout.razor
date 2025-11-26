@@ -1,0 +1,27 @@
+﻿@inherits LayoutComponentBase
+
+<div class="layout-aplicacao">
+    <BarraLateral />
+
+    <main class="area-conteudo">
+        <header class="cabecalho">
+            <div>
+                <h1 class="titulo-app">Service Bus Explorer (Blazor)</h1>
+                <p class="texto-secundario">Clone web em português para explorar filas e tópicos do Azure Service Bus.</p>
+            </div>
+            <a class="link-ajuda" href="https://github.com/paolosalvatori/ServiceBusExplorer" target="_blank" rel="noreferrer">
+                Referência original
+            </a>
+        </header>
+
+        <section class="corpo">
+            @Body
+        </section>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    Ocorreu um erro inesperado.
+    <a href="" class="reload">Recarregar</a>
+    <a class="dismiss">🗙</a>
+</div>

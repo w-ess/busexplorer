@@ -1,0 +1,80 @@
+.layout-aplicacao[b-33js7cq8nu] {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: #f3f4f6;
+}
+
+.area-conteudo[b-33js7cq8nu] {
+    padding: 2rem 2.5rem;
+}
+
+.cabecalho[b-33js7cq8nu] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.titulo-app[b-33js7cq8nu] {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.texto-secundario[b-33js7cq8nu] {
+    color: #4b5563;
+    margin: 0.25rem 0 0;
+}
+
+.corpo[b-33js7cq8nu] {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.link-ajuda[b-33js7cq8nu] {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+#blazor-error-ui[b-33js7cq8nu] {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss[b-33js7cq8nu] {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+@media (max-width: 900px) {
+    .layout-aplicacao[b-33js7cq8nu] {
+        grid-template-columns: 1fr;
+    }
+
+    .area-conteudo[b-33js7cq8nu] {
+        padding: 1rem;
+    }
+
+    .corpo[b-33js7cq8nu] {
+        padding: 1rem;
+    }
+
+    .cabecalho[b-33js7cq8nu] {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

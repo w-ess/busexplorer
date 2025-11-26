@@ -1,0 +1,55 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ServiceBusExplorer.Blazor
+build_property.RootNamespace = ServiceBusExplorer.Blazor
+build_property.ProjectDir = /home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor
+build_property._RazorSourceGeneratorDebug = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/App.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9BcHAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Pages/Conexao.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Db25leGFvLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Pages/Error.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9FcnJvci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Pages/Filas.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GaWxhcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Pages/Topicos.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ub3BpY29zLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9Sb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9fSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/BarraLateral.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9CYXJyYUxhdGVyYWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-7nra2jjwag
+
+[/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-33js7cq8nu

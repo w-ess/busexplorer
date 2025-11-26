@@ -1,0 +1,33 @@
+﻿@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>Erro</PageTitle>
+
+<h1 class="text-danger">Ocorreu um erro.</h1>
+<h2 class="text-danger">Algo inesperado aconteceu ao processar sua requisição.</h2>
+
+@if (ExibirIdSolicitacao)
+{
+    <p>
+        <strong>ID da solicitação:</strong> <code>@IdSolicitacao</code>
+    </p>
+}
+
+<h3>Ambiente de Desenvolvimento</h3>
+<p>
+    No ambiente <strong>Development</strong> mais detalhes sobre o erro serão exibidos automaticamente.
+</p>
+<p>
+    Para executar localmente com detalhes, defina a variável de ambiente <strong>ASPNETCORE_ENVIRONMENT</strong> como <strong>Development</strong> e reinicie a aplicação.
+</p>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? IdSolicitacao { get; set; }
+    private bool ExibirIdSolicitacao => !string.IsNullOrEmpty(IdSolicitacao);
+
+    protected override void OnInitialized() =>
+        IdSolicitacao = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

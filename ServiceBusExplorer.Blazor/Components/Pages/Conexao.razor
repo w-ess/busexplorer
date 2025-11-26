@@ -1,0 +1,128 @@
+@page "/"
+@using Azure.Messaging.ServiceBus
+@using System.ComponentModel.DataAnnotations
+@inject ServicoClienteServiceBus ServicoClienteServiceBus
+@inject NavigationManager Navegacao
+
+<PageTitle>Conexão</PageTitle>
+
+<div class="quadro">
+    <h2 class="titulo-secao">Conectar ao Service Bus</h2>
+    <p class="texto-secundario">Informe a string de conexão completa para habilitar a listagem de filas e tópicos.</p>
+
+    @if (!string.IsNullOrWhiteSpace(_mensagemErro))
+    {
+        <div class="alert alert-danger" role="alert">@_mensagemErro</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(_mensagemSucesso))
+    {
+        <div class="alert alert-success" role="alert">@_mensagemSucesso</div>
+    }
+
+    <EditForm Model="_dadosConexao" OnValidSubmit="AplicarConexaoAsync">
+        <DataAnnotationsValidator />
+        <div class="mb-3">
+            <label for="stringConexao" class="form-label">String de conexão do Service Bus</label>
+            <InputTextArea id="stringConexao"
+                           class="form-control"
+                           @bind-Value="_dadosConexao.StringConexao"
+                           rows="4"
+                           placeholder="Endpoint=sb://seu-namespace.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=..." />
+            <ValidationMessage For="@(() => _dadosConexao.StringConexao)" />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" disabled="_processando">
+                @ObterTextoBotao()
+            </button>
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    disabled="!ServicoClienteServiceBus.ConexaoDefinida"
+                    @onclick="NavegarParaFilas">
+                Ir para Filas
+            </button>
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    disabled="!ServicoClienteServiceBus.ConexaoDefinida"
+                    @onclick="NavegarParaTopicos">
+                Ir para Tópicos
+            </button>
+        </div>
+    </EditForm>
+
+    <div class="mt-4 p-3 bg-light border rounded">
+        <strong>Status da conexão:</strong>
+        <span class="ms-2">@ObterResumoConexao()</span>
+    </div>
+</div>
+
+@code {
+    private readonly DadosConexao _dadosConexao = new();
+    private string? _mensagemErro;
+    private string? _mensagemSucesso;
+    private bool _processando;
+
+    protected override void OnInitialized()
+    {
+        _dadosConexao.StringConexao = ServicoClienteServiceBus.StringConexaoAtual ?? string.Empty;
+    }
+
+    private async Task AplicarConexaoAsync()
+    {
+        _mensagemErro = null;
+        _mensagemSucesso = null;
+        _processando = true;
+
+        try
+        {
+            ServicoClienteServiceBus.DefinirStringConexao(_dadosConexao.StringConexao);
+            _mensagemSucesso = "String de conexão aplicada. Agora é possível navegar para Filas e Tópicos.";
+        }
+        catch (Exception excecao)
+        {
+            _mensagemErro = $"Não foi possível aplicar a conexão: {excecao.Message}";
+        }
+        finally
+        {
+            _processando = false;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private void NavegarPara(string rota)
+    {
+        Navegacao.NavigateTo(rota);
+    }
+
+    private void NavegarParaFilas() => NavegarPara("/filas");
+
+    private void NavegarParaTopicos() => NavegarPara("/topicos");
+
+    private string ObterTextoBotao() => _processando ? "Salvando..." : "Salvar conexão";
+
+    private string ObterResumoConexao()
+    {
+        if (!ServicoClienteServiceBus.ConexaoDefinida)
+        {
+            return "Nenhuma string de conexão definida.";
+        }
+
+        try
+        {
+            var propriedades = ServiceBusConnectionStringProperties.Parse(ServicoClienteServiceBus.StringConexaoAtual);
+            return $"Conectado a {propriedades.FullyQualifiedNamespace}";
+        }
+        catch
+        {
+            return "Conexão definida (não foi possível extrair o namespace).";
+        }
+    }
+
+    private sealed class DadosConexao
+    {
+        [Required(ErrorMessage = "Informe a string de conexão do Service Bus.")]
+        public string StringConexao { get; set; } = string.Empty;
+    }
+}

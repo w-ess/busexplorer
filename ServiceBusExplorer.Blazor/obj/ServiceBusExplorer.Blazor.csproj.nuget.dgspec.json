@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/ServiceBusExplorer.Blazor.csproj": {}
+  },
+  "projects": {
+    "/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/ServiceBusExplorer.Blazor.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/ServiceBusExplorer.Blazor.csproj",
+        "projectName": "ServiceBusExplorer.Blazor",
+        "projectPath": "/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/ServiceBusExplorer.Blazor.csproj",
+        "packagesPath": "/home/wes/.nuget/packages/",
+        "outputPath": "/home/wes/Documentos/Programacao/Pessoal/Laboratorio/busexplorer/busexplorer/ServiceBusExplorer.Blazor/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/wes/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Azure.Identity": {
+              "target": "Package",
+              "version": "[1.12.0, )"
+            },
+            "Azure.Messaging.ServiceBus": {
+              "target": "Package",
+              "version": "[7.18.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.120/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+@using Azure.Messaging.ServiceBus
+@inject ServicoClienteServiceBus ServicoClienteServiceBus
+@implements IDisposable
+
+<aside class="barra-lateral">
+    <div class="logo-area">
+        <div class="marca">Service Bus Explorer</div>
+        <small class="texto-secundario">Versão Blazor</small>
+    </div>
+
+    <nav class="menu">
+        <NavLink class="item-menu" href="/" Match="NavLinkMatch.All">
+            <span class="icone">🔗</span> Conexão
+        </NavLink>
+        <NavLink class="item-menu" href="/filas">
+            <span class="icone">📂</span> Filas
+        </NavLink>
+        <NavLink class="item-menu" href="/topicos">
+            <span class="icone">📰</span> Tópicos
+        </NavLink>
+    </nav>
+
+    <div class="cartao-status">
+        <div class="texto-menor">Conexão atual</div>
+        <div class="status">@ObterResumoConexao()</div>
+    </div>
+</aside>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ServicoClienteServiceBus.ConexaoAlterada += AtualizarEstado;
+    }
+
+    private void AtualizarEstado()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private string ObterResumoConexao()
+    {
+        if (!ServicoClienteServiceBus.ConexaoDefinida)
+        {
+            return "Não definida";
+        }
+
+        try
+        {
+            var propriedades = ServiceBusConnectionStringProperties.Parse(ServicoClienteServiceBus.StringConexaoAtual);
+            return propriedades.FullyQualifiedNamespace ?? "Definida";
+        }
+        catch
+        {
+            return "Definida";
+        }
+    }
+
+    public void Dispose()
+    {
+        ServicoClienteServiceBus.ConexaoAlterada -= AtualizarEstado;
+    }
+}

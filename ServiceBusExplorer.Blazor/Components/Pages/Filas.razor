@@ -1,0 +1,188 @@
+@page "/filas"
+@using Azure.Messaging.ServiceBus
+@using Azure.Messaging.ServiceBus.Administration
+@inject ServicoClienteServiceBus ServicoClienteServiceBus
+
+<PageTitle>Filas</PageTitle>
+
+<div class="quadro">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h2 class="titulo-secao mb-0">Filas</h2>
+            <p class="texto-secundario mb-0">Listagem baseada na conexão configurada.</p>
+        </div>
+        <div class="text-end">
+            <div class="texto-secundario small">Conexão atual: @DescricaoConexao()</div>
+            <button class="btn btn-outline-primary mt-2"
+                    @onclick="CarregarFilasAsync"
+                    disabled="!ServicoClienteServiceBus.ConexaoDefinida || _carregando">
+                @(_carregando ? "Carregando..." : "Recarregar filas")
+            </button>
+        </div>
+    </div>
+
+    <div class="mt-3 p-3 bg-light border rounded">
+        <label for="entradaStringConexao" class="form-label">String de conexão</label>
+        <textarea id="entradaStringConexao"
+                  class="form-control"
+                  rows="3"
+                  @bind="_stringConexaoDigitada"
+                  placeholder="Endpoint=sb://..."></textarea>
+        <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-primary"
+                    @onclick="AplicarConexaoAsync"
+                    disabled="_aplicandoConexao">
+                @ObterTextoBotaoConexao()
+            </button>
+            <button class="btn btn-outline-secondary"
+                    @onclick="CarregarFilasAsync"
+                    disabled="!ServicoClienteServiceBus.ConexaoDefinida || _carregando">
+                @(_carregando ? "Carregando..." : "Listar filas")
+            </button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(_mensagemErro))
+    {
+        <div class="alert alert-danger mt-3" role="alert">@_mensagemErro</div>
+    }
+
+    @if (_filas.Count == 0 && !_carregando && string.IsNullOrWhiteSpace(_mensagemErro))
+    {
+        <div class="alert alert-info mt-3" role="alert">
+            Nenhuma fila carregada ainda. Defina a conexão e clique em "Listar filas".
+        </div>
+    }
+
+    @if (_carregando)
+    {
+        <div class="mt-3">Carregando filas...</div>
+    }
+
+    @if (_filas.Count > 0)
+    {
+        <div class="table-responsive mt-3">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Status</th>
+                        <th>Tamanho máximo</th>
+                        <th>Entrega máxima</th>
+                        <th>Bloqueio</th>
+                        <th>Sessões</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fila in _filas.OrderBy(f => f.Name))
+                    {
+                        <tr>
+                            <td>@fila.Name</td>
+                            <td>@TraduzirStatus(fila.Status)</td>
+                            <td>@($"{fila.MaxSizeInMegabytes} MB")</td>
+                            <td>@fila.MaxDeliveryCount</td>
+                            <td>@fila.LockDuration.ToString(@"hh\:mm\:ss")</td>
+                            <td>@(fila.RequiresSession ? "Sim" : "Não")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<QueueProperties> _filas = new();
+    private string _stringConexaoDigitada = string.Empty;
+    private bool _carregando;
+    private bool _aplicandoConexao;
+    private string? _mensagemErro;
+
+    protected override void OnInitialized()
+    {
+        _stringConexaoDigitada = ServicoClienteServiceBus.StringConexaoAtual ?? string.Empty;
+    }
+
+    private async Task AplicarConexaoAsync()
+    {
+        _mensagemErro = null;
+        _aplicandoConexao = true;
+
+        try
+        {
+            ServicoClienteServiceBus.DefinirStringConexao(_stringConexaoDigitada);
+        }
+        catch (Exception excecao)
+        {
+            _mensagemErro = $"Não foi possível aplicar a string de conexão: {excecao.Message}";
+        }
+        finally
+        {
+            _aplicandoConexao = false;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private async Task CarregarFilasAsync()
+    {
+        _mensagemErro = null;
+
+        if (!ServicoClienteServiceBus.ConexaoDefinida)
+        {
+            _mensagemErro = "Defina uma string de conexão antes de listar filas.";
+            return;
+        }
+
+        _carregando = true;
+
+        try
+        {
+            _filas.Clear();
+            var resultado = await ServicoClienteServiceBus.ListarFilasAsync();
+            _filas.AddRange(resultado);
+        }
+        catch (Exception excecao)
+        {
+            _mensagemErro = $"Erro ao listar filas: {excecao.Message}";
+        }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    private string DescricaoConexao()
+    {
+        if (!ServicoClienteServiceBus.ConexaoDefinida)
+        {
+            return "não definida";
+        }
+
+        try
+        {
+            var propriedades = ServiceBusConnectionStringProperties.Parse(ServicoClienteServiceBus.StringConexaoAtual);
+            return propriedades.FullyQualifiedNamespace ?? "definida";
+        }
+        catch
+        {
+            return "definida";
+        }
+    }
+
+    private static string TraduzirStatus(EntityStatus status) =>
+        status.ToString() switch
+        {
+            "Active" => "Ativa",
+            "Disabled" => "Desabilitada",
+            "ReceiveDisabled" => "Recebimento desabilitado",
+            "SendDisabled" => "Envio desabilitado",
+            "Restoring" => "Restaurando",
+            "Creating" => "Criando",
+            "Deleting" => "Removendo",
+            "Renaming" => "Renomeando",
+            _ => status.ToString()
+        };
+
+    private string ObterTextoBotaoConexao() => _aplicandoConexao ? "Aplicando..." : "Aplicar conexão";
+}
